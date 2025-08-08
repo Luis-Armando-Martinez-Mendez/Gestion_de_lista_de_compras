@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link href="https://bootswatch.com/5/minty/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex align-items-center justify-content-center vh-100 bg-light">
+  <div class="card shadow p-4 border-0" style="width: 320px;">
+    <h4 class="text-center mb-4">Iniciar Sesión</h4>
+    <form id="loginForm">
+      <div class="form-group mb-3">
+        <input type="text" id="username" class="form-control" placeholder="Usuario" required>
+      </div>
+      <div class="form-group mb-3">
+        <input type="password" id="password" class="form-control" placeholder="Contraseña" required>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Entrar</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === 'Luis Armanando Martinez' && pass === 'Luis1234') {
+        localStorage.setItem('auth', 'true');
+        window.location.href = 'compras.html'; 
+      } else {
+        alert('Usuario o contraseña incorrectos');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de lista de compras</title>
+  <link href="https://bootswatch.com/5/minty/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-white p-4">
+  <div class="container">
+    <h2 class="mb-4 text-center">Lista compras</h2>
+    <form id="itemForm" class="mb-3 d-flex gap-2">
+      <input type="text" id="itemInput" class="form-control" placeholder="Nuevo producto">
+      <button type="submit" class="btn btn-success">Añadir</button>
+    </form>
+    <ul id="itemList" class="list-group"></ul>
+  </div>
+  <div class="modal fade" id="edititemModal" tabindex="-1" aria-labelledby="edititemModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="edititemModalLabel">Editar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" id="edititemInput" class="form-control" placeholder="Editar producto">
+          <input type="hidden" id="edititemIndex">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="saveEditBtn">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="compras.js"></script>
+</body>
+</html>
